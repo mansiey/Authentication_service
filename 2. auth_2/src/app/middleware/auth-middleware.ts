@@ -1,15 +1,15 @@
 import type { Request, Response, NextFunction } from 'express';
 import { verifyToken } from '../auth/utils/tokens.js';
-import { error } from 'node:console';
+
 
 
 //This one does not restrict any user
 export function authMiddleware() {
     return function(req: Request, res: Response, next: NextFunction){
         const header = req.headers['authorization'];
-        if(!header) next();
+        if(!header) return next();
 
-        if(!header?.startsWith('Bearer')){
+        if(!header?.startsWith('Bearer ')){
             return res.status(400).json({error: "The header must start with Bearer!"});
         }
 

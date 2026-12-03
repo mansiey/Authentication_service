@@ -8,6 +8,7 @@ export function createApplication() : Express {
 
     //middlewares 
     app.use(express.json());
+
     app.use(authMiddleware());
 
 
@@ -15,7 +16,7 @@ export function createApplication() : Express {
 
     //Routes
     app.get('/', (req, res) => {
-        return res.json({message: "Hello from the ChaiCode Auth Service"});
+        return res.json({message: "Hello, Welcome to the Auth Service!"});
     })
 
     app.use('/auth', authRouter);
